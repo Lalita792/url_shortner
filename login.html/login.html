@@ -1,0 +1,20 @@
+<h2>Login</h2>
+<input placeholder="Email" id="email" />
+<input placeholder="Password" type="password" id="pass" />
+<button onclick="login()">Login</button>
+
+<script>
+  async function login() {
+    const res = await fetch('http://localhost', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: document.getElementById('email').value,
+        password: document.getElementById('pass').value
+      })
+    });
+    const data = await res.json();
+    localStorage.setItem('token', data.token);
+    alert('Logged in as ' + data.first_name);
+  }
+</script>
